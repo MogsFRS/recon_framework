@@ -39,7 +39,7 @@ def menu():
 {BOLD}
     [1] set Target(s)      [2] blackDNS
 
-    [3] blackPorts         [4] blackCrawl 4
+    [3] blackPorts         [4] blackCrawl 
 
     [5] blackMail        
 {RESET} 
