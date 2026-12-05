@@ -23,7 +23,7 @@ new_targets = Target_list([])
 
 def menu():
     while True:
-        os.system('clear')
+        os.system("cls" if os.name == "nt" else "clear")
 
         print(rf"""{RED}{BOLD}
  /$$       /$$                     /$$       /$$$$$$$                                         
@@ -56,7 +56,7 @@ def call_tools():
         match tool:
             case 1:
                 new_targets.set_targets()
-                os.system('clear')
+                os.system("cls" if os.name == "nt" else "clear")
 
             case 2:
                 os.system('clear')
@@ -72,14 +72,14 @@ def call_tools():
             case 0:
                 sys.exit()
     except KeyboardInterrupt:
-        os.system('clear')
+        os.system("cls" if os.name == "nt" else "clear")
         print(f'''\n                          {GREEN}                                               __             ______
   ___ ___ ___   __ _____  __ __  ___ ___  ___ ________   _______ _    __/ /  ___  __ __/ / / /
  (_-</ -_) -_) / // / _ \/ // / (_-</ _ \/ _ `/ __/ -_) / __/ _ \ |/|/ / _ \/ _ \/ // /_/_/_/ 
 /___/\__/\__/  \_, /\___/\_,_/ /___/ .__/\_,_/\__/\__/  \__/\___/__,__/_.__/\___/\_, (_|_|_)  
               /___/               /_/                                           /___/         {RESET}''')
         sleep(0.45)
-        os.system('clear')
+        os.system("cls" if os.name == "nt" else "clear")
         exit()
 
 
