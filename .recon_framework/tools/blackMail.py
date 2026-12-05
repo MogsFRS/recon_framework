@@ -1,3 +1,4 @@
+
 import os
 import re
 import argparse
@@ -178,10 +179,11 @@ def run_with_lists(targets, args):
     except KeyboardInterrupt:
         try:
             input(f"\n{YELLOW}interrupted by user, CTRL + C to menu...{RESET}")
-            
+
         except KeyboardInterrupt:
-            os.system('clear')
+            os.system("cls" if os.name == "nt" else "clear")
             return
+
         return
 
 
@@ -202,14 +204,14 @@ def run_with_target(target, args):
         try:
             input(f"\n{YELLOW}interrupted by user, CTRL + C to menu...{RESET}")
         except KeyboardInterrupt:
-            os.system('clear')
+            os.system("cls" if os.name == "nt" else "clear")
             return
         return
 
 
 def main(target_list):
 
-    os.system("clear")
+    os.system("cls" if os.name == "nt" else "clear")
 
     parser = argparse.ArgumentParser(
         description="A lightweight email reconnaissance tool"
@@ -258,4 +260,3 @@ def main(target_list):
 
     except KeyboardInterrupt:
         return
-
