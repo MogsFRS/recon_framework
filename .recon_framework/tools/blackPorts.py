@@ -22,7 +22,7 @@ def logo():
  | |__ | | __ _  ___| | _| |__) |__  _ __| |_ ___ 
  | '_ \| |/ _` |/ __| |/ /  ___/ _ \| '__| __/ __|
  | |_) | | (_| | (__|   <| |  | (_) | |  | |_\__ \
- |_.__/|_|\__,_|\___|_|\_\_|   \___/|_|   \__|___/
+ |_.__/|_|\__,_|\___|_|\_\_|   \___/|_|  \__|___/
                                                   {RESET}
                                                   ''')
     print(f"{'-' * 50}")
@@ -86,7 +86,7 @@ def run_with_lists(targets, range_of_ports, args):
         try:
             input(f"\n{MAGENTA}{BOLD}CTRL + C to menu...{RESET}")
         except KeyboardInterrupt:
-            os.system('clear')
+            os.system("cls" if os.name == "nt" else "clear")
             return
 
     except KeyboardInterrupt:
@@ -115,7 +115,7 @@ def run_with_target(target, port_range, args):
             try:
                 input(f"\n{MAGENTA}{BOLD}CTRL + C to menu...{RESET}")
             except KeyboardInterrupt:
-                os.system('clear')
+                os.system("cls" if os.name == "nt" else "clear")
                 return
 
         except KeyboardInterrupt:
@@ -125,7 +125,7 @@ def run_with_target(target, port_range, args):
 
 
 def main(target_list):
-    os.system('clear')
+    os.system("cls" if os.name == "nt" else "clear")
 
     parser = argparse.ArgumentParser(
         description="A lightweight port reconnaissance tool"
@@ -186,5 +186,3 @@ def main(target_list):
 
     except KeyboardInterrupt:
         return
-
-
