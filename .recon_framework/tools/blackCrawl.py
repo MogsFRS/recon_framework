@@ -122,7 +122,7 @@ def crawl(start_url):
         try:
             input(f'{MAGENTA}{BOLD}\nCTRL + C to menu....{RESET}')
         except KeyboardInterrupt:
-            os.system('clear')
+            os.system("cls" if os.name == "nt" else "clear")
             return
         return
 
