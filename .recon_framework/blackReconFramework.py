@@ -28,6 +28,9 @@ def read_pipe():
             if target.strip():
                 new_targets.targets.append(target.strip())
 
+        if os.name != "nt":
+            sys.stdin = open("/dev/tty", "r")
+
 def menu():
     while True:
         os.system("cls" if os.name == "nt" else "clear")
@@ -97,4 +100,4 @@ def main():
 
 if __name__ == '__main__':
     main()
-   
+ 

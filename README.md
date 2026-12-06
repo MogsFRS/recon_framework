@@ -1,14 +1,12 @@
-<img width="1024" height="572" alt="logo" src="https://github.com/user-attachments/assets/b11b76b4-a5e9-48d2-b531-b896180489f3" />
-
-
-
 # Black Recon Framework
+
+<img width="1024" height="572" alt="logo" src="https://github.com/user-attachments/assets/b11b76b4-a5e9-48d2-b531-b896180489f3" />
 
 Recon Framework is a personal project written in Python, focused on reconnaissance and information gathering.
 
 The project brings together different tools in a single command-line interface, allowing users to manage targets and run reconnaissance tasks from one place.
 
-This framework is also part of my learning process. I'm developing it to improve my Python programming skills, understand how security tools work and gain more experience with networking and offensive security.
+This framework is also part of my learning process. I'm developing it to improve my Python programming skills, understand how security tools work, and gain more experience with networking and offensive security.
 
 It is still a work in progress, and I intend to keep improving it and adding new features as I learn.
 
@@ -17,10 +15,12 @@ It is still a work in progress, and I intend to keep improving it and adding new
 - Interactive command-line interface.
 - Target management.
 - Support for multiple targets.
+- Pipe support for importing targets from standard input.
 - Modular structure.
 - DNS reconnaissance.
 - TCP port scanning.
-- Email discovery through web crawling.
+- Website crawling.
+- Email discovery.
 
 ## Requirements
 
@@ -86,32 +86,53 @@ Start the framework from the project directory:
 **Linux / macOS:**
 
 ```bash
-python3 blackReconFramework.py
+python3 main.py
 ```
 
 **Windows:**
 
 ```powershell
-py blackReconFramework.py
+py main.py
 ```
 
-The main menu allows you to manage your targets and access the available tools.
+The main menu allows you to manage targets and access the available tools.
 
 ### Available Tools
 
-| Tool        | Description                               |
-| ----------- | ----------------------------------------- |
-| blackDNS    | DNS reconnaissance and record enumeration |
-| blackPorts  | TCP port scanning                         |
-| blackEmails | Email discovery through website crawling  |
+| Tool | Description |
+| --- | --- |
+| blackDNS | DNS reconnaissance and record enumeration |
+| blackPorts | TCP port scanning |
+| blackCrawl | Website crawling |
+| blackMail | Email discovery |
 
 ### Target Management
 
-Targets can be added through the main menu.
+Targets can be added manually through the main menu.
 
-The saved target list can then be passed to the tools that support multiple-target scanning.
+The framework also supports importing targets through standard input using pipes.
 
-You can also specify a single target directly inside each tool.
+For example, you can provide a text file containing multiple targets:
+
+```bash
+cat list.txt | python3 main.py
+```
+
+Each line in the file is treated as an individual target.
+
+Example `list.txt`:
+
+```text
+example.com
+google.com
+github.com
+```
+
+The imported targets are automatically added to the framework's target list.
+
+You can also add more targets manually through the main menu after importing targets through a pipe. The manually added targets are appended to the existing list instead of replacing the imported ones.
+
+When no pipe is provided, the framework starts normally and allows you to manage targets through its interactive interface.
 
 ### Command Examples
 
@@ -130,11 +151,18 @@ blackPorts #> -t example.com -p 80 443
 blackPorts #> -at
 ```
 
-**blackEmails**
+**blackCrawl**
 
 ```text
-blackEmails #> -t example.com
-blackEmails #> -at
+blackCrawl #> -t example.com
+blackCrawl #> -at
+```
+
+**blackMail**
+
+```text
+blackMail #> -t example.com
+blackMail #> -at
 ```
 
 Use `-h` or `--help` inside a tool to see its available arguments.
@@ -145,14 +173,18 @@ Use `-h` or `--help` inside a tool to see its available arguments.
 recon-framework/
 │
 ├── main.py
+├── target.py
 │
 └── tools/
     ├── blackDNS.py
     ├── blackPorts.py
-    └── blackEmails.py
+    ├── blackCrawl.py
+    └── blackMail.py
 ```
 
 Each tool is stored in its own Python module. This makes the project easier to organize, maintain and expand with new functionality.
+
+The target management class is responsible for storing and providing the target list to the different tools, avoiding unnecessary dependencies between modules.
 
 ## Future Plans
 
