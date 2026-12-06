@@ -20,6 +20,13 @@ RESET = "\033[0m"
 
 new_targets = Target_list([])
 
+def read_pipe():
+    if not sys.stdin.isatty():
+        targets = sys.stdin.read().splitlines()
+
+        for target in targets:
+            if target.strip():
+                new_targets.targets.append(target.strip())
 
 def menu():
     while True:
@@ -50,6 +57,7 @@ def menu():
 
 
 def call_tools():
+    read_pipe()
     try:  
         tool = int(input(f"{RED}{BOLD}#>{RESET} "))
 
