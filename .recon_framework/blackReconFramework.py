@@ -28,7 +28,9 @@ def read_pipe():
             if target.strip():
                 new_targets.targets.append(target.strip())
 
-        if os.name != "nt":
+        if os.name == "nt":
+            sys.stdin = open("CONIN$", "r")
+        else:
             sys.stdin = open("/dev/tty", "r")
 
 def menu():
@@ -60,7 +62,7 @@ def menu():
 
 
 def call_tools():
-    read_pipe()
+    
     try:  
         tool = int(input(f"{RED}{BOLD}#>{RESET} "))
 
@@ -95,9 +97,10 @@ def call_tools():
 
 
 def main():
+    read_pipe()
     menu()
 
 
 if __name__ == '__main__':
     main()
- 
+   
