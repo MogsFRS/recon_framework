@@ -2,6 +2,7 @@ import argparse
 import subprocess
 import sys
 import os
+from tools import blackNetCraft
 from time import sleep
 from target import Target_list
 from tools import blackDNS
@@ -53,7 +54,7 @@ def menu():
 
     [3] blackPorts         [4] blackCrawl 
 
-    [5] blackMail          
+    [5] blackMail          [6] blackNetCraft
 {RESET} 
 --------------------------------------------------
 """)
@@ -82,6 +83,8 @@ def call_tools():
                 blackCrawl.main(new_targets.targets)
             case 5:
                 blackMail.main(new_targets.targets)
+            case 6:
+                blackNetCraft.main(new_targets.targets)
             case 0:
                 sys.exit()
     except KeyboardInterrupt:
